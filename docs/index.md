@@ -18,6 +18,9 @@ Welcome! This guide is designed for **Software Test Engineers** who are experien
 - A computer with internet access
 - Willingness to learn! 🎯
 
+!!! info "Windows User?"
+    If you're on a Windows laptop, start with the [Windows Setup Guide](getting-started/windows-setup.md) to install everything you need.
+
 ## How to Use This Guide
 
 1. **Start with Fundamentals** — even if you think you know what APIs are, the terminology matters for interviews
