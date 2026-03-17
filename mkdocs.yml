@@ -1,0 +1,53 @@
+site_name: API Testing Guide - From Basics to Practice
+site_description: A beginner-friendly guide to API Testing for Software Test Engineers
+site_author: Shravya's Learning Hub
+
+theme:
+  name: material
+  palette:
+    primary: indigo
+    accent: pink
+  features:
+    - navigation.sections
+    - navigation.expand
+    - content.code.copy
+    - navigation.top
+
+nav:
+  - Home: index.md
+  - Fundamentals:
+    - What is an API?: fundamentals/what-is-an-api.md
+    - APIs in the Software Ecosystem: fundamentals/apis-in-software-ecosystem.md
+    - Understanding REST APIs: fundamentals/rest-apis.md
+    - HTTP Methods & Status Codes: fundamentals/http-methods-status-codes.md
+    - Request & Response Structure: fundamentals/request-response.md
+  - API Testing Concepts:
+    - What is API Testing?: testing-concepts/what-is-api-testing.md
+    - Types of API Testing: testing-concepts/types-of-api-testing.md
+    - API Testing vs UI Testing: testing-concepts/api-vs-ui-testing.md
+    - Authentication & Authorization: testing-concepts/authentication.md
+  - Tools & Setup:
+    - Overview of API Testing Tools: tools/overview.md
+    - Getting Started with Postman: tools/postman.md
+    - Introduction to cURL: tools/curl.md
+    - REST Client in VS Code: tools/rest-client.md
+  - Hands-On Practice:
+    - Setting Up the Mock API: hands-on/setup-mock-api.md
+    - "CRUD Operations: Users API": hands-on/crud-users.md
+    - "CRUD Operations: Products API": hands-on/crud-products.md
+    - "Working with Orders API": hands-on/orders-api.md
+    - Query Parameters & Filtering: hands-on/query-params.md
+    - Error Handling & Negative Testing: hands-on/error-handling.md
+  - Interview Preparation:
+    - Common API Testing Interview Questions: interview/questions.md
+    - Scenario-Based Questions: interview/scenarios.md
+
+markdown_extensions:
+  - admonition
+  - pymdownx.highlight:
+      anchor_linenums: true
+  - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
+  - tables
+  - attr_list

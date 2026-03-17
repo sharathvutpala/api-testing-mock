@@ -1,0 +1,167 @@
+@baseUrl = http://localhost:3000
+
+### ===== API INFO =====
+
+GET {{baseUrl}}/
+
+### ===== USERS API =====
+
+### Get all users
+GET {{baseUrl}}/api/users
+
+### Get user by ID
+GET {{baseUrl}}/api/users/1
+
+### Filter users by role
+GET {{baseUrl}}/api/users?role=tester
+
+### Search users by name
+GET {{baseUrl}}/api/users?name=alice
+
+### Create a new user
+POST {{baseUrl}}/api/users
+Content-Type: application/json
+
+{
+  "name": "Shravya",
+  "email": "shravya@example.com",
+  "role": "tester"
+}
+
+### Update user (PUT - full replace)
+PUT {{baseUrl}}/api/users/1
+Content-Type: application/json
+
+{
+  "name": "Alice Updated",
+  "email": "alice.updated@example.com",
+  "role": "senior developer"
+}
+
+### Update user (PATCH - partial)
+PATCH {{baseUrl}}/api/users/1
+Content-Type: application/json
+
+{
+  "role": "tech lead"
+}
+
+### Delete a user
+DELETE {{baseUrl}}/api/users/4
+
+### ===== PRODUCTS API =====
+
+### Get all products
+GET {{baseUrl}}/api/products
+
+### Get electronics products sorted by price
+GET {{baseUrl}}/api/products?category=electronics&sort=price
+
+### Get products in a price range
+GET {{baseUrl}}/api/products?minPrice=10&maxPrice=100
+
+### Create a product
+POST {{baseUrl}}/api/products
+Content-Type: application/json
+
+{
+  "name": "Keyboard",
+  "category": "electronics",
+  "price": 59.99,
+  "stock": 150
+}
+
+### Update product price (PATCH)
+PATCH {{baseUrl}}/api/products/1
+Content-Type: application/json
+
+{
+  "price": 899.99
+}
+
+### Delete a product
+DELETE {{baseUrl}}/api/products/6
+
+### ===== ORDERS API =====
+
+### Get all orders
+GET {{baseUrl}}/api/orders
+
+### Get orders by user
+GET {{baseUrl}}/api/orders?userId=1
+
+### Create an order
+POST {{baseUrl}}/api/orders
+Content-Type: application/json
+
+{
+  "userId": 1,
+  "products": [
+    { "productId": 2, "quantity": 1 },
+    { "productId": 5, "quantity": 2 }
+  ]
+}
+
+### Update order status
+PATCH {{baseUrl}}/api/orders/3
+Content-Type: application/json
+
+{
+  "status": "shipped"
+}
+
+### Delete an order
+DELETE {{baseUrl}}/api/orders/3
+
+### ===== NEGATIVE TESTS =====
+
+### Create user - missing fields
+POST {{baseUrl}}/api/users
+Content-Type: application/json
+
+{}
+
+### Create user - invalid email
+POST {{baseUrl}}/api/users
+Content-Type: application/json
+
+{
+  "name": "Test",
+  "email": "not-an-email"
+}
+
+### Create user - duplicate email
+POST {{baseUrl}}/api/users
+Content-Type: application/json
+
+{
+  "name": "Duplicate",
+  "email": "alice@example.com"
+}
+
+### Get non-existent user
+GET {{baseUrl}}/api/users/999
+
+### Create product - negative price
+POST {{baseUrl}}/api/products
+Content-Type: application/json
+
+{
+  "name": "Bad Product",
+  "category": "test",
+  "price": -10
+}
+
+### Create order - non-existent user
+POST {{baseUrl}}/api/orders
+Content-Type: application/json
+
+{
+  "userId": 999,
+  "products": [{"productId": 1, "quantity": 1}]
+}
+
+### ===== RESET DATA =====
+
+### Reset all data to initial state
+POST {{baseUrl}}/api/reset
